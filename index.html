@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Usuario</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f0f4f8;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* ESTRUCTURA SEMÁNTICA */
+        header {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        main {
+            max-width: 500px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+            margin-top: 2rem;
+        }
+
+        /* FORMULARIO */
+        .form-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .perfil {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .perfil img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #3498db;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 0.7rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        input[type="color"] {
+            height: 50px;
+            padding: 0.2rem;
+        }
+
+        button {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        /* RESPONSIVO - YA FUNCIONA EN CELULAR */
+        @media (max-width: 480px) {
+            main {
+                margin: 1rem auto;
+            }
+            .form-container {
+                padding: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER - ESTRUCTURA SEMÁNTICA -->
+    <header>
+        <h1>Registro de Usuario</h1>
+        <p>Completa tus datos para registrarte</p>
+    </header>
+
+    <!-- MAIN - ESTRUCTURA SEMÁNTICA -->
+    <main>
+        <div class="form-container">
+
+            <!-- IMAGEN DE PERFIL -->
+            <div class="perfil">
+                <img src="desarrollo-aplicaciones-moviles_24908-58342.jpg" alt="Foto de perfil">
+            </div>
+
+            <form action="#" method="post">
+
+                <!-- NOMBRE -->
+                <div class="form-group">
+                    <label for="nombre">Nombre completo:</label>
+                    <input type="text" id="nombre" name="nombre" required>
+                </div>
+
+                <!-- CONTRASEÑA - MÍNIMO 8 CARACTERES -->
+                <div class="form-group">
+                    <label for="contrasena">Contraseña (mínimo 8 caracteres):</label>
+                    <input 
+                        type="password" 
+                        id="contrasena" 
+                        name="contrasena" 
+                        minlength="8" 
+                        required 
+                        placeholder="Escribe tu contraseña"
+                    >
+                </div>
+
+                <!-- FECHA DE NACIMIENTO type="date" -->
+                <div class="form-group">
+                    <label for="nacimiento">Fecha de nacimiento:</label>
+                    <input type="date" id="nacimiento" name="nacimiento" required>
+                </div>
+
+                <!-- COLOR FAVORITO type="color" -->
+                <div class="form-group">
+                    <label for="color">Color favorito:</label>
+                    <input type="color" id="color" name="color" value="#3498db">
+                </div>
+
+                <!-- PAÍS CON DATALIST -->
+                <div class="form-group">
+                    <label for="pais">País de residencia:</label>
+                    <input list="paises" id="pais" name="pais" placeholder="Selecciona o escribe tu país" required>
+                    <datalist id="paises">
+                        <option value="México">
+                        <option value="Estados Unidos">
+                        <option value="Colombia">
+                        <option value="Argentina">
+                        <option value="España">
+                        <option value="Chile">
+                        <option value="Perú">
+                        <option value="Venezuela">
+                    </datalist>
+                </div>
+
+                <button type="submit">Registrarme</button>
+            </form>
+        </div>
+    </main>
+
+    <!-- FOOTER - ESTRUCTURA SEMÁNTICA -->
+    <footer>
+        <p>© 2026 Registro de Usuario | Todos los derechos reservados</p>
+    </footer>
+
+</body>
+</html>
